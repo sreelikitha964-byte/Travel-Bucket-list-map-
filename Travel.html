@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Bucket List Map</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+    font-size:40px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:2px solid #4facfe;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#4facfe;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#2e8fff;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:20px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h2{
+    color:#4facfe;
+}
+
+.list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:15px;
+}
+
+.place{
+    background:#f7f9fc;
+    border-left:6px solid #4facfe;
+    padding:15px;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.place:hover{
+    transform:translateY(-5px);
+}
+
+.place h3{
+    margin-bottom:10px;
+}
+
+.visited{
+    border-left-color:green;
+}
+
+.visited h3{
+    text-decoration:line-through;
+}
+
+.actions{
+    margin-top:10px;
+    display:flex;
+    gap:10px;
+}
+
+.visit-btn{
+    background:green;
+}
+
+.delete-btn{
+    background:red;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 Travel Bucket List Map</h1>
+
+<div class="card">
+
+<div class="input-box">
+<input type="text" id="placeInput" placeholder="Enter dream destination...">
+<button onclick="addPlace()">Add Place</button>
+</div>
+
+<div class="stats">
+<div class="stat">
+<h2 id="total">0</h2>
+<p>Total Places</p>
+</div>
+
+<div class="stat">
+<h2 id="visited">0</h2>
+<p>Visited</p>
+</div>
+
+<div class="stat">
+<h2 id="pending">0</h2>
+<p>Bucket List</p>
+</div>
+</div>
+
+<div class="list" id="list"></div>
+
+</div>
+
+<div class="footer">
+<h3>✈️ Dream • Plan • Travel • Explore</h3>
+</div>
+
+</div>
+
+<script>
+
+let places = [];
+
+function addPlace(){
+    const input = document.getElementById("placeInput");
+    const name = input.value.trim();
+
+    if(name===""){
+        alert("Enter a destination");
+        return;
+    }
+
+    places.push({
+        name:name,
+        visited:false
+    });
+
+    input.value="";
+    displayPlaces();
+}
+
+function toggleVisit(index){
+    places[index].visited = !places[index].visited;
+    displayPlaces();
+}
+
+function deletePlace(index){
+    places.splice(index,1);
+    displayPlaces();
+}
+
+function displayPlaces(){
+
+    const list = document.getElementById("list");
+    list.innerHTML="";
+
+    places.forEach((place,index)=>{
+
+        const div = document.createElement("div");
+
+        div.className = place.visited ? "place visited" : "place";
+
+        div.innerHTML = `
+        <h3>📍 ${place.name}</h3>
+
+        <div class="actions">
+            <button class="visit-btn"
+            onclick="toggleVisit(${index})">
+            ${place.visited ? "Visited ✓" : "Mark Visited"}
+            </button>
+
+            <button class="delete-btn"
+            onclick="deletePlace(${index})">
+            Delete
+            </button>
+        </div>
+        `;
+
+        list.appendChild(div);
+    });
+
+    document.getElementById("total").innerText = places.length;
+
+    const visited = places.filter(p=>p.visited).length;
+
+    document.getElementById("visited").innerText = visited;
+    document.getElementById("pending").innerText = places.length - visited;
+}
+
+</script>
+
+</body>
+</html>
